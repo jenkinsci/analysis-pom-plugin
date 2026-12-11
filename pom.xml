@@ -11,7 +11,7 @@
 
   <groupId>org.jvnet.hudson.plugins</groupId>
   <artifactId>analysis-pom</artifactId>
-  <version>${revision}.${changelist}</version>
+  <version>12.999999-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Analysis Plug-ins Parent POM</name>
   <description>This POM serves as parent POM for all my Jenkins Plugins. It basically enhances the
@@ -58,7 +58,7 @@
     <pmd.skip>false</pmd.skip>
     <banObsoleteDependencyOverrides.skip>false</banObsoleteDependencyOverrides.skip>
     <spotless.check.skip>false</spotless.check.skip>
-    <codingstyle.config.version>7.8.0</codingstyle.config.version>
+    <codingstyle.config.version>7.10.0</codingstyle.config.version>
 
     <!-- NPM and node versions for frontend-maven-plugin -->
     <node.version>24.21.0</node.version>
@@ -702,7 +702,7 @@
           <failThreshold>Low</failThreshold>
           <effort>Max</effort>
           <relaxed>false</relaxed>
-          <excludeFilterFile>spotbugs-exclusion-filter.xml</excludeFilterFile>
+          <excludeFilterFile>codingstyle/spotbugs-exclusion-filter.xml</excludeFilterFile>
           <includeTests>true</includeTests>
           <plugins>
             <plugin>
