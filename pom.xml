@@ -59,6 +59,8 @@
     <banObsoleteDependencyOverrides.skip>false</banObsoleteDependencyOverrides.skip>
     <spotless.check.skip>false</spotless.check.skip>
     <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
+    <!-- The version is inlined only in releases, see profile inline-version -->
+    <inline-version.phase>none</inline-version.phase>
     <codingstyle.config.version>7.11.0</codingstyle.config.version>
 
     <!-- NPM and node versions for frontend-maven-plugin -->
@@ -1026,12 +1028,25 @@
                 <goals>
                   <goal>set</goal>
                 </goals>
-                <phase>verify</phase>
+                <phase>${inline-version.phase}</phase>
               </execution>
             </executions>
           </plugin>
         </plugins>
       </build>
+    </profile>
+    <!-- This profile is also active in the releases of the plugins: so it sets only the property that is used by the
+         profile skip-flatten, which is active only in this project -->
+    <profile>
+      <id>inline-version</id>
+      <activation>
+        <property>
+          <name>set.changelist</name>
+        </property>
+      </activation>
+      <properties>
+        <inline-version.phase>verify</inline-version.phase>
+      </properties>
     </profile>
     <profile>
       <id>spotless-apply-local</id>
